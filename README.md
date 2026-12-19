@@ -18,9 +18,18 @@ Tester un guide des tailles sur le site avant d’engager un déploiement nation
 
 Le CA net augmente de 7,6 % et la contribution de 6,7 %. Le coût des retours mérite donc une enquête, même si la contribution totale progresse. [Lire la note de décision](docs/decision.md).
 
+## Deux formats disponibles
+
+Télécharger le dépôt via **Code → Download ZIP**, puis extraire le dossier complet.
+
+- **Power BI Desktop** — ouvrir [Orme.pbip](powerbi/Orme.pbip) sur Windows et cliquer sur **Actualiser**. Les données mensuelles sont intégrées. [Mode d’emploi et export PBIX](docs/power-bi.md).
+- **Navigateur** — ouvrir [dashboard.html](dashboard.html) hors ligne.
+
+Le rapport Power BI est fourni en sources PBIP. Ses définitions ont été contrôlées par schéma et ses données rapprochées du HTML. L’ouverture et le rendu dans Desktop restent à valider.
+
 ## Explorer le tableau de bord
 
-Télécharger le projet via **Code → Download ZIP**, décompresser puis ouvrir [dashboard.html](dashboard.html) dans un navigateur. Le fichier fonctionne hors ligne. Sélectionner **Web** puis **Prêt-à-porter** pour reproduire le diagnostic. Changer de ville pour examiner les écarts locaux.
+Sélectionner **Web** puis **Prêt-à-porter** pour reproduire le diagnostic. Changer de ville pour examiner les écarts locaux.
 
 ## Reproduire les résultats
 
@@ -41,7 +50,7 @@ Le script régénère les CSV, la base SQLite locale et le tableau de bord. Le d
 | [Modèle](sql/model.sql) | Contraintes, rapprochement ventes et catalogue, agrégats |
 | [Analyses](sql/analysis.sql) | Requêtes à exécuter dans data/retail.db après génération |
 | [Données mensuelles](data/monthly.csv) | 576 combinaisons mois, ville, canal et catégorie |
-| [Guide Power BI](docs/power-bi.md) | Import et mesures DAX pour recréer la vue |
+| [Guide Power BI](docs/power-bi.md) | Ouverture du projet, modèle et mesures DAX |
 | [Interface](src/template.html) | Source du tableau de bord autonome |
 
 Cas pédagogique réalisé avec assistance IA. Les résultats décrivent les hypothèses du simulateur et ne représentent aucune entreprise réelle.

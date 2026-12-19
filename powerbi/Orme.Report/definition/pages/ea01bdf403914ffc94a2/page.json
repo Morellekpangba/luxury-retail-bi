@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "ea01bdf403914ffc94a2",
+  "displayOption": "FitToPage",
+  "displayName": "Maison Orme · 2025 vs 2024 · Simulation",
+  "width": 1280,
+  "height": 780
+}

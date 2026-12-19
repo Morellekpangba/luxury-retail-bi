@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "00000000000000000009",
+  "position": {
+    "x": 16,
+    "y": 595,
+    "width": 1248,
+    "height": 170,
+    "z": 9,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canal"
+                    }
+                  },
+                  "Property": "Canal"
+                }
+              },
+              "queryRef": "Canal.Canal",
+              "nativeQueryRef": "Canal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventes"
+                    }
+                  },
+                  "Property": "Tickets 2025"
+                }
+              },
+              "queryRef": "Ventes.Tickets 2025",
+              "nativeQueryRef": "Tickets 2025"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventes"
+                    }
+                  },
+                  "Property": "Retours 2025"
+                }
+              },
+              "queryRef": "Ventes.Retours 2025",
+              "nativeQueryRef": "Retours 2025"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventes"
+                    }
+                  },
+                  "Property": "CA net 2025"
+                }
+              },
+              "queryRef": "Ventes.CA net 2025",
+              "nativeQueryRef": "CA net 2025"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventes"
+                    }
+                  },
+                  "Property": "Variation CA net"
+                }
+              },
+              "queryRef": "Ventes.Variation CA net",
+              "nativeQueryRef": "Variation CA net"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventes"
+                    }
+                  },
+                  "Property": "Contribution 2025"
+                }
+              },
+              "queryRef": "Ventes.Contribution 2025",
+              "nativeQueryRef": "Contribution 2025"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventes"
+                    }
+                  },
+                  "Property": "Variation Contribution"
+                }
+              },
+              "queryRef": "Ventes.Variation Contribution",
+              "nativeQueryRef": "Variation Contribution"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventes"
+                    }
+                  },
+                  "Property": "Taux contribution 2025"
+                }
+              },
+              "queryRef": "Ventes.Taux contribution 2025",
+              "nativeQueryRef": "Taux contribution 2025"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
