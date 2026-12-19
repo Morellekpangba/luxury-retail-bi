@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Orme | Performance commerciale</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#173b35;font:15px Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;margin:auto;padding:32px 4%}header,nav,.metrics,.charts,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ccc9bd;padding-bottom:20px}
+h1,h2,strong{font:normal 37px Georgia,serif;margin:8px 0}h2{font-size:23px;margin:0 0 16px}
+small{font-size:11px;letter-spacing:2px}select,button{padding:10px;border:1px solid #cbcfc7;background:white;color:inherit;border-radius:5px;font:inherit}
+button{background:#173b35;color:white;cursor:pointer}nav{margin:20px 0}label{display:grid;gap:5px;font-size:13px}
+article{background:white;border:1px solid #e6e5dc;padding:20px;border-radius:10px;flex:1;min-width:0}
+.metrics article:first-child{background:#173b35;color:white}strong{display:block;font-size:clamp(23px,2.4vw,34px)}
+.charts{margin:16px 0;align-items:stretch}.charts article:first-child{flex:1.55}
+.bars{display:flex;height:182px;gap:2%;align-items:end;margin:15px 0 30px;border-bottom:1px solid #ddd}
+.month{height:100%;flex:1;display:flex;align-items:end;gap:2px;position:relative}
+.month span{position:absolute;bottom:-22px;font-size:12px}
+i{background:#237768;display:block;flex:1}i.old{background:#d3dcd6}
+.row{margin:20px 0 7px;justify-content:space-between}.track{background:#f4ede7;height:9px}.track i{background:#b35f37;height:100%}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #eee;padding:12px 6px}td:first-child,th:first-child{text-align:left}
+footer{line-height:1.6;margin:18px 0;font-size:13px}#detail{overflow:auto}
+@media(max-width:850px){.metrics article{flex:1 1 43%}.charts article,.charts article:first-child{flex:1 1 100%}main{padding:18px 3%}article{padding:13px}h1{font-size:30px}}
+</style>
+<main>
+<header><div><small>MAISON ORME &nbsp; / &nbsp; RETAIL FRANCE</small><h1>Performance commerciale</h1></div>
+<div>2025 comparé à 2024 · Données simulées</div></header>
+<nav><label>Zone de vente<select id="city"><option value="">Toutes les villes</option></select></label>
+<label>Canal<select id="channel"><option value="">Tous les canaux</option></select></label>
+<label>Univers<select id="category"><option value="">Toutes les catégories</option></select></label>
+<button id="reset">Réinitialiser</button></nav>
+<section class="metrics" id="metrics"></section>
+<section class="charts">
+<article><h2>CA net mensuel</h2><div id="legend"></div><div class="bars" id="bars"></div></article>
+<article><h2>Taux de retour par univers</h2>2025 · Échelle de 0 à 100 %<div id="rank"></div></article>
+</section>
+<article id="detail"><h2>Contribution par canal en 2025</h2>
+<table><thead><tr><th>Canal</th><th>Tickets</th><th>Retours</th><th>CA net HT</th><th>Contribution</th><th>Taux de contribution</th></tr></thead><tbody id="lines"></tbody></table></article>
+<footer>Chaque ticket correspond à un article. Les retours sont imputés au mois de vente.
+La contribution déduit du CA net le coût des articles conservés, le traitement des ventes et celui des retours.</footer>
+</main>
+<script>
+const data = __DATA__;
+const get = id => document.getElementById(id);
+const filters = ['city','channel','category'];
+const unique = (rows,key) => [...new Set(rows.map(r=>r[key]))];
+const number = (value,digits=0) => value.toLocaleString('fr-FR',{maximumFractionDigits:digits});
+const euros = value => number(value)+' €';
+const percent = value => number(value*100,1)+' %';
+const signed = value => (value>0?'+':'')+number(value,1);
+function totals(rows){
+    const sum = key => rows.reduce((acc,row)=>acc+row[key],0);
+    return {revenue:sum('revenue'), profit:sum('contribution'), tickets:sum('tickets'),
+        returns:sum('returns'), rate:sum('returns')/sum('tickets'),
+        margin:sum('contribution')/sum('revenue')};
+}
+function render(){
+    const rows = data.filter(row=>filters.every(key=>!get(key).value || get(key).value===row[key]));
+    const current = rows.filter(r=>r.period.startsWith('2025'));
+    const now = totals(current);
+    const prior = totals(rows.filter(r=>r.period.startsWith('2024')));
+    const growth = key => signed(100*(now[key]/prior[key]-1))+' %';
+    const points = key => signed(100*(now[key]-prior[key]))+' pt';
+    const metrics = [
+        ['CA net HT', euros(now.revenue), growth('revenue')],
+        ['Contribution', euros(now.profit), growth('profit')],
+        ['Taux de contribution', percent(now.margin), points('margin')],
+        ['Taux de retour', percent(now.rate), points('rate')]
+    ];
+    get('metrics').innerHTML = metrics.map(([label,value,delta])=>
+        '<article>'+label+'<strong>'+value+'</strong>'+delta+' vs 2024</article>').join('');
+    const months = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+    const monthly = months.map((label,i)=>[2024,2025].map(year=>
+        totals(rows.filter(r=>r.period===year+'-'+String(i+1).padStart(2,'0'))).revenue));
+    const max = Math.max(...monthly.flat());
+    get('legend').innerHTML = '<b style="color:#81948a">■ 2024</b>　<b style="color:#237768">■ 2025</b>　Max. '+euros(max);
+    get('bars').innerHTML = monthly.map((pair,i)=>
+        '<div class="month" tabindex="0" title="'+months[i]+' · 2024 → '+euros(pair[0])+' · 2025 → '+euros(pair[1])+'">'+
+        pair.map((value,j)=>'<i class="'+(j?'new':'old')+'" style="height:'+100*value/max+'%"></i>').join('')+
+        '<span>'+months[i]+'</span></div>').join('');
+    const groups = unique(current,'category').map(name=>[name,totals(current.filter(r=>r.category===name))]);
+    get('rank').innerHTML = groups.sort((a,b)=>b[1].rate-a[1].rate).map(([name,item])=>
+        '<div class="row">'+name+'<b>'+percent(item.rate)+'</b></div><div class="track"><i style="width:'+100*item.rate+'%"></i></div>').join('');
+    get('lines').innerHTML = unique(current,'channel').map(name=>{
+        const item = totals(current.filter(r=>r.channel===name));
+        return '<tr>'+[name,number(item.tickets),number(item.returns),euros(item.revenue),euros(item.profit),percent(item.margin)]
+            .map(value=>'<td>'+value+'</td>').join('')+'</tr>';
+    }).join('');
+}
+for(const key of filters){
+    for(const value of unique(data,key)) get(key).add(new Option(value,value));
+    get(key).onchange = render;
+}
+get('reset').onclick = ()=>{for(const key of filters) get(key).value=''; render()};
+render();
+</script></html>
