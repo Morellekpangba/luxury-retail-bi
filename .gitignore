@@ -1,0 +1,4 @@
+data/*.db
+data/*.tmp
+data/sale.csv
+__pycache__/
